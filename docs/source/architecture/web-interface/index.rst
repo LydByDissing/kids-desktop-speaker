@@ -5,6 +5,13 @@ Browser-based control panel for the Kids Desktop Speaker software platform.
 Built as a Rust WebAssembly application using Leptos, served by the Axum-based
 API Server. Provides two main sections: **Player** and **Config**.
 
+.. note::
+
+   Superseded by DEC-045 and DEC-046 (2026-11-11): the Web UI is a Preact
+   and TypeScript app built in CI into static files that the API Server
+   serves; live updates come over Server-Sent Events. The Leptos design below
+   is kept for reference.
+
 
 .. toctree::
    :maxdepth: 2

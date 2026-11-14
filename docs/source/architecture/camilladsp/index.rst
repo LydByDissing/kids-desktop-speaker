@@ -6,10 +6,22 @@ Camilladsp
    Superseded in part by DEC-033 and DEC-036 (2026-11-10): announcements pause
    the source instead of being mixed over it, so the pipeline is one stereo
    stream. All sources and the announcer write to ``speaker`` (a plug and a
-   dmix) into an ALSA loopback; CamillaDSP 4.1.3 reads the loopback, applies a
-   -1 dBFS limiter (EQ to come with tuning) and plays on the HAT, adjusting the
+   dmix) into an ALSA loopback; CamillaDSP 4.1.3 reads the loopback, runs the
+   mono bass pipeline of DEC-051 (subsonic filter, static fill, bass ducking,
+   loudness, look-ahead limiter) and plays on the HAT, adjusting the
    loopback's rate to the HAT's clock. Config: ``ci/device/camilladsp.yml``.
-   The 6-channel design below is kept for reference.
+   We build it from the pinned release plus our patches
+   (``ci/camilladsp/patches``): the **VirtualBass** filter (DEC-052) adds
+   harmonics of the 35-90 Hz bass at 90-300 Hz, on the bass path and the bass
+   compressor's side chain. A box EQ imported from REW measurements
+   (DSP_REQ_002, DEC-054) acts on the mono signal before the bass split; see
+   :doc:`../../development/hardware-measurements` for the protocol.
+   The device volume is the codec's analog gain, set by the Audio Player
+   (DEC-050); CamillaDSP's volume stays at 0 dB, fader Aux1 only drives the
+   loudness filter, and the bass fill is patched as the volume changes
+   (DEC-053). Subnormal numbers stalled the Pi Zero's FPU: our patches flush
+   tiny filter states to zero (DEC-052).
+   The 6-channel design and fader table below is kept for reference.
 
 Software DSP engine for the Kids Desktop Speaker. Handles EQ, crossover, bass
 enhancement, and **master volume control**. All audio passes through CamillaDSP

@@ -268,16 +268,24 @@ automatic format conversion if a backend produces a different format.
 CamillaDSP Coordination
 -----------------------
 
-The Audio Player does **not** control volume directly. All volume operations
-go through CamillaDSP:
+The Audio Player owns the one device volume (DEC-049); the API Server and
+the receivers (a phone's AirPlay, Spotify or Bluetooth volume) change it over
+IPC. Its volume component (``volume.rs``):
 
-- **Source switch fade**: API Server handles this (fades out Main fader,
-  switches source, fades in). The Audio Player just starts/stops backends.
-- **Volume change**: API Server sends ``SetFaderVolume(0, dB)`` to CamillaDSP.
-- **Mute**: API Server sends ``SetFaderMute(0, true/false)`` to CamillaDSP.
+- sets the volume as the DA7213's analog ``Lineout Volume`` (0-63 in 1 dB
+  steps, 100 % at full gain), so CamillaDSP stays at 0 dB and keeps its
+  headroom (DEC-050); 0 % is the codec's soft mute;
+- mirrors the volume into CamillaDSP's fader Aux1 with
+  ``SetFaderExternalVolume``, which only the loudness filter reads, and
+  raises the analog gain by the mids that loudness cuts (DEC-051);
+- patches the bass fill (``bass_boost`` and ``boosted_view``) with
+  ``PatchConfig`` when the volume changes it: counted back from full volume,
+  so the bass never asks more of the system than at 100 % (DEC-053);
+- falls back to CamillaDSP's own volume if the codec can't be set.
 
-The Audio Player connects to CamillaDSP's WebSocket (``127.0.0.1:1234``)
-for fader control and state queries.
+The volume and limit are kept in ``/data/audio/volume.json``, the bass fill
+curve in ``/data/audio/bass.json``. The Audio Player connects to CamillaDSP's
+WebSocket (``127.0.0.1:1234``) for these commands.
 
 Sleep Timer
 -----------

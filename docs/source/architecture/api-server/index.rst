@@ -5,6 +5,13 @@ Local-network REST API and WebSocket server. Serves as the central control hub
 for the entire software platform. Runs as a single Axum binary that also hosts
 the Leptos WASM frontend.
 
+.. note::
+
+   Superseded by DEC-045 and DEC-046 (2026-11-11): the Web UI is a Preact
+   and TypeScript app built in CI into static files that the API Server
+   serves; live updates come over Server-Sent Events. The Leptos design below
+   is kept for reference.
+
 .. toctree::
    :maxdepth: 2
 

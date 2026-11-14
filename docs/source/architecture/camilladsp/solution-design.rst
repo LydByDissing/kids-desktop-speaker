@@ -7,6 +7,15 @@ Solution Design — CamillaDSP
    :version: 0.1.0
    :author: architecture-session-2026-05-25
 
+.. note::
+
+   Superseded by DEC-033, DEC-049-054: announcements pause the source instead
+   of being ducked under it, and there is one stereo stream into one mono
+   pipeline. The device volume is the codec's analog gain, set by the Audio
+   Player (DEC-050); CamillaDSP's fader Aux1 only drives loudness. The current
+   pipeline is ``ci/device/camilladsp.yml``, summarised in :doc:`index`. The
+   design below is kept for reference.
+
 This document describes the solution design for the CamillaDSP component.
 It covers the DSP pipeline configuration, volume control architecture,
 TTS ducking mechanism, profile management, and systemd integration.

@@ -89,6 +89,11 @@ Each fader is controlled independently via CamillaDSP's websocket API
 (``SetFaderVolume``, ``SetFaderMute``, etc.) with smooth ramping
 (configurable ``volume_ramp_time``, default 400 ms).
 
+.. note::
+
+   Superseded by DEC-033 and DEC-049: announcements pause the source, and
+   there is one device volume set by the Audio Player; no fader ducking.
+
 **TTS ducking uses faders directly — no config reload needed:**
 
 1. API Server calls ``SetFaderVolume(Main, -20dB)`` — ramps main audio down

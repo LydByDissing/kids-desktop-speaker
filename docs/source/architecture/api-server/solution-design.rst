@@ -263,14 +263,15 @@ The API Server routes commands to backends based on the endpoint:
    * - ``/api/playback/*``
      - Audio Player
      - ``POST /api/playback/play``
-   * - ``/api/volume``
-     - CamillaDSP
-     - ``POST /api/volume`` → ``SetFaderVolume(0, dB)``
+   * - ``/api/audio/volume``, ``/api/audio/volume-limit``, ``/api/audio/bass``
+     - Audio Player (IPC)
+     - ``POST /api/audio/volume`` → ``set_volume``; the Audio Player sets the
+       codec's gain (DEC-049/050)
    * - ``/api/sources/*``
      - Audio Player
      - ``POST /api/sources/select``
    * - ``/api/radio/*``, ``/api/podcasts/*``
-     - Audio Player (via MPD)
+     - Audio Player (its stream player, DEC-048)
      - ``POST /api/radio``
    * - ``/api/tts``
      - TTS Engine
