@@ -259,7 +259,13 @@ Interfaces
      - Receives playback commands, reports state changes
    * - CamillaDSP
      - WebSocket (CamillaDSP API)
-     - Fader volume, mute, fade transitions via SetFaderVolume/SetFaderMute
+     - Mirrors the volume into the loudness fader (Aux1), patches the bass
+       fill, and sets CamillaDSP's volume only if the codec can't be set
+       (DEC-050/051/053)
+   * - DA7213 codec
+     - ``amixer``
+     - The device volume as the line-out's analog gain, and the soft mute at
+       0 % (DEC-050)
    * - ALSA loopback
      - ALSA PCM
      - Sources write audio here; CamillaDSP reads from it
@@ -293,16 +299,22 @@ The components as implemented (KDS-9ym, 2026-11-11).
        Component(ann, "Announcer", "announcer.rs", "Queue of speech and recordings: pause, chime, play, chime, resume")
        Component(radio, "Radio and podcasts", "radio.rs, podcasts.rs", "Stations and feeds on /data; keeps podcast positions")
        Component(player, "Stream player", "stream/*.rs", "HTTP in (ICY titles, ranges), symphonia decodes MP3/AAC/M4A/Ogg/FLAC, aplay out (DEC-048)")
-       Component(ipcs, "IPC server", "ipc.rs", "status, announce, play_message, source_volume, source_event, radio_*, podcast_*")
+       Component(vol, "Volume", "volume.rs", "One device volume and the parent's limit (DEC-049): the codec's analog gain and soft mute (DEC-050), loudness mirrored into fader Aux1 (DEC-051), the bass fill counted back from full volume (DEC-053)")
+       Component(ipcs, "IPC server", "ipc.rs", "status, announce, play_message, source_volume, source_event, volume, set_volume, set_limit, bass_fill, set_bass_fill, radio_*, podcast_*")
    }
    Container_Ext(tts, "TTS Engine", "tts-engine crate")
    System_Ext(net, "Stations and podcast hosts", "HTTP(S)")
    System_Ext(alsa, "Shared output", "ALSA device speaker (aplay)")
    System_Ext(rx, "Receivers", "shairport-sync, librespot, bluealsa-aplay")
    System_Ext(bt, "Bluetooth Service", "bt.sock")
+   System_Ext(dsp, "CamillaDSP", "websocket 127.0.0.1:1234")
+   System_Ext(codec, "DA7213 codec", "amixer, card IQaudIOCODEC")
    Rel(ipcs, switch, "source events")
    Rel(ipcs, ann, "announcements, messages")
    Rel(ipcs, radio, "radio and podcast commands")
+   Rel(ipcs, vol, "volume, limit, bass fill; a phone's volume")
+   Rel(vol, codec, "Lineout Volume, DAC Soft Mute")
+   Rel(vol, dsp, "SetFaderExternalVolume (Aux1), PatchConfig (bass fill)")
    Rel(switch, mgr, "restart a receiver")
    Rel(switch, bt, "AVRCP pause")
    Rel(ann, tts, "synthesise via the cache")

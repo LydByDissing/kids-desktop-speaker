@@ -41,6 +41,34 @@ syntax: ``channels: [0, 1]`` replaces ``channel: 0``).
 No underruns or errors over 40 seconds with EQ. ``snd-aloop`` provides 6 channels
 at 48 kHz S32_LE.
 
+**The current pipeline** (2026-11-14, our build of v4.1.3 with the patches of
+DEC-052; one stereo stream, mono processing, DEC-051):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 20 20
+
+   * - Pipeline
+     - CPU
+     - Underruns
+   * - Without the virtual bass (``VARIANT=no-vb``)
+     - 24%
+     - 0
+   * - With the virtual bass (installed)
+     - 28%
+     - 0
+   * - Box EQ (DEC-054), up to 10 biquads: estimated from the 20 peaking
+       filters above (about 0.5% each); to measure after the first import
+     - about +5%
+     - —
+
+The hardware tests (``hw-dsp-test`` soak, volume, sources) passed with no
+underruns. Before the flush patches, a fader change left the filters
+decaying into subnormal numbers, which the Pi Zero's FPU handles slowly:
+CamillaDSP stalled 7-10 times per run. Flushing tiny states fixed it at no
+extra CPU; anti-denormal dither also worked at +2%, and the FPU's
+flush-to-zero mode did not (DEC-052).
+
 Internet radio and podcasts
 ---------------------------
 

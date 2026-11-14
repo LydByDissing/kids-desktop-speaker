@@ -16,7 +16,12 @@ Camilladsp
    compressor's side chain. A box EQ imported from REW measurements
    (DSP_REQ_002, DEC-054) acts on the mono signal before the bass split; see
    :doc:`../../development/hardware-measurements` for the protocol.
-   The 6-channel design below is kept for reference.
+   The device volume is the codec's analog gain, set by the Audio Player
+   (DEC-050); CamillaDSP's volume stays at 0 dB, fader Aux1 only drives the
+   loudness filter, and the bass fill is patched as the volume changes
+   (DEC-053). Subnormal numbers stalled the Pi Zero's FPU: our patches flush
+   tiny filter states to zero (DEC-052).
+   The 6-channel design and fader table below is kept for reference.
 
 Software DSP engine for the Kids Desktop Speaker. Handles EQ, crossover, bass
 enhancement, and **master volume control**. All audio passes through CamillaDSP
