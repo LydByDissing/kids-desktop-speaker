@@ -148,8 +148,8 @@ Containers
 
    System_Boundary(speaker, "Kids Desktop Speaker Software Platform") {
 
-       Container(webui, "Web Interface", "Leptos WASM + Axum", "Player (playback, volume, sleep timer) and Config (radio, podcasts, alarms, API tokens)")
-       Container(api, "API Server", "Axum (Rust)", "Local-network REST + WebSocket API with token auth; also hosts Leptos frontend")
+       Container(webui, "Web Interface", "Preact + TypeScript, built in CI (DEC-045)", "Player (playback, volume, sleep timer) and Config (radio, podcasts, alarms, API tokens)")
+       Container(api, "API Server", "Axum (Rust)", "Local-network REST API with token auth, live updates over SSE (DEC-046); serves the Web UI's static files")
        Container(player, "Audio Player", "Rust", "Supervises shairport-sync, librespot, bluealsa-aplay; radio and podcasts in its own stream player (DEC-048); one source at a time; announcements and messages; one device volume as the codec's analog gain (DEC-049/050) and the bass fill that follows it (DEC-053)")
        Container(bt, "Bluetooth Service", "Rust + zbus + BlueZ", "Pairing agent and window; AVRCP pause/play of phones; remote buttons from input events; A2DP via BlueALSA")
        Container(dsp, "CamillaDSP", "Rust (external, built in CI) + systemd", "Built from the pinned release plus our patches (DEC-052); mono path for the small box: box EQ from REW (DEC-054), subsonic filter, bass fill, virtual bass (harmonics), bass ducking, loudness, look-ahead limiter (DEC-051)")
@@ -196,14 +196,15 @@ Zero W:
      - Technology
      - Responsibility
    * - Web Interface
-     - Leptos WASM + Axum
+     - Preact + TypeScript, built in CI (DEC-045)
      - Player section (playback, track skip, volume, sleep timer) and Config
        section (radio/podcast sources, alarms, API tokens). Also Wi-Fi setup,
        TTS, OTA, and system info.
    * - API Server
      - Axum (Rust)
-     - Local-network REST + WebSocket API with token auth. Central control hub
-       that routes commands to all containers. Also hosts the Leptos frontend.
+     - Local-network REST API with token auth and live updates over SSE
+       (DEC-046). Central control hub that routes commands to all containers.
+       Also serves the Web UI's static files.
        Exposes playback, sources, config, Bluetooth pairing, CamillaDSP config,
        TTS, OTA, and system info endpoints. Handles mDNS/SSDP auto-discovery.
    * - Audio Player
